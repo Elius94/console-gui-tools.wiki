@@ -1,40 +1,38 @@
 # console-gui-tools 
 [![npm version](https://badge.fury.io/js/console-gui-tools.svg)](https://npmjs.com/package/console-gui-tools) [![npm](https://img.shields.io/npm/dt/console-gui-tools)](https://npmjs.com/package/console-gui-tools) ![GitHub](https://img.shields.io/github/license/elius94/console-gui-tools)
 
-A simple ([PURE ESM](https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c)) Node.js library to create Console Apps like a wizard (or maybe if you like old style colored screen or something like "teletext" programs 😂)
+> A simple ([PURE ESM](https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c)) Node.js library to create Console Apps like a wizard (or maybe if you like old style colored screen or something like "teletext" programs 😂)
 Apart from jokes, it is a library that allows you to create a screen divided into a part with everything you want to see (such as variable values) and another in which the logs run.
 Moreover in this way the application is managed by the input event "keypressed" to which each key corresponds to a bindable command.
 For example, to change variables you can open popups with an option selector or with a textbox.
-It's in embryonic phase, any suggestion will be constructive :D
 
 ![Animation](https://user-images.githubusercontent.com/14907987/164886106-b9c1e295-f4bf-4cc3-9065-365e1141dfd9.gif)
 
-## Requirements
+# Requirements
 
-> This is a Typescript module that is compiled as ES module. It should be used in other ES application. If you want to use it in a Commonjs app you can learn on the internet how to wrap it in, or you can clone this repo and change the tsconfig.json -> module: commonjs and package.json -> type: commonjs than build it for your project.
+> This is a Typescript module that is transpiled as pure ES module. It should be used in other ES application. If you want to use it in a Commonjs app you can learn on the internet how to wrap it in, or you can clone this repo and change the tsconfig.json -> module: commonjs and package.json -> type: commonjs than build it for your project.
 
-#### Node.js
+## Node.js
 Version: >= 14
 
-#### OS
+## OS
 It works well in all os with a terminal that supports styling, colors and other nice features. I've tested it on Linux: Ubuntu LTS, Arch, and Windows 10 and 11.
-Since 1.1.4 mouse SGR and X11 protocols are supported. It works well on most linux terminals, but it doesn't work on Windows 10 and 11. You can use it on Windows 10 and 11 with [Windows Terminal](https://www.microsoft.com/it-it/p/windows-terminal/9n0dx20hk701?activetab=pivot:overviewtab) or [Cmder](https://cmder.net/) and using WSL (Windows Subsystem for Linux) with Ubuntu LTS or others.
+Since v1.1.4 mouse SGR and X11 protocols are supported. It works well on most linux terminals, but it doesn't work natively on Windows 10 and 11. In any case, it can be used on Windows 10 and 11 with [Windows Terminal](https://www.microsoft.com/it-it/p/windows-terminal/9n0dx20hk701?activetab=pivot:overviewtab) or [Cmder](https://cmder.net/) and using WSL (Windows Subsystem for Linux) with Ubuntu LTS or others.
 In this way you can use mouse also on Windows 10 and 11.
 
-#### Windows users
-In windows you can use it in both 10, and 11 but don't use the old Powershell (💩), make you a favor and use [Windows Terminal](https://github.com/microsoft/terminal) with Powershell Core (the last official)
+### Windows users
+In windows you can use it in both 10, and 11 but please, don't use the old Powershell (💩), make you a favor and use [Windows Terminal](https://github.com/microsoft/terminal) with Powershell Core (the last official)
 That is currently installed by default in Windows 11.
 In alternative i've runned this also with git bash shell.
 
-## Installation
+# Installation
 
 Install with:
 ```sh
 npm i console-gui-tools
 ```
 
-<details>
-<summary>OPTIONS</summary>
+# OPTIONS
 
 The library has a few options that can be set in the constructor.
 
@@ -72,10 +70,7 @@ const layoutOptions = {
 }
 ```
 
-</details>
-
-<details>
-<summary>EXAMPLE OF USAGE:</summary>
+#EXAMPLE OF USAGE
 
 ```js
 // Import module with ES6 syntax
@@ -193,13 +188,9 @@ const drawGui = () => {
 
 ```
 
-</details>
-
 ## How to draw the application page?
 
-### New drawing algorytm
-
-All the page is prerendered before printing on the console to prevent noisy flickering.
+All the screen is prerendered before printing on the console to prevent noisy flickering.
 
 Introduced new styling design pattern:
 Each page need to be created with the new class
@@ -214,8 +205,7 @@ The arguments of that function is an array of object (function arguments syntax,
 
 The styles are converted to the Chalk modificator:
 
-<details>
-  <summary>COLORS AND FORMATTERS</summary>
+##COLORS AND FORMATTERS
 
 ### HEX color (since 1.4.0)
 
@@ -281,8 +271,6 @@ eg:
 p.addRow({ text: `TCP messages sent:`, color: 'green', bg: 'bgRed', bold: true, italic: true, underline: true }, { text: ` ${tcpCounter}`, color: 'white' })
 ```
 
-</details>
-
 And so, we can add the PageBuilder to the first page
 
 ```js
@@ -293,23 +281,20 @@ GUI.setPage(p, 0)
 The application instance needs to output the content through a layout class.
 In the "layoutOptions" provided to the ConsoleManager, we can set the layout:
 
-<details><summary>boxed: Set to true to enable boxed layout mode (default: true)</summary>
+boxed: Set to true to enable boxed layout mode (default: true)
 
 | boxed: true | boxed: false |
 | ----------- | ------------ |
 | ![boxed layout](https://user-images.githubusercontent.com/14907987/170996957-cb28414b-7be2-4aa0-938b-f6d1724cfa4c.png) | ![not boxed layout](https://user-images.githubusercontent.com/14907987/170997089-ef0c1460-1f81-4623-832c-5eee5d26fa17.png) |
 
-</details>
 
  - showTitle: Set to false to hide titles (default: true, on title per page)
  - changeFocusKey: The key or the combination that will change the focus between the pages of the layout (default: 'ctrl+l')
-<details><summary>type: Can be "single", "double" or "quad" to choose the layout type (default: "double")</summary>
+type: Can be "single", "double" or "quad" to choose the layout type (default: "double")
  
 | type: "single" | type: "double" | type: "quad" | 
 | -------------- | -------------- | ------------ |
 | ![single layout](https://user-images.githubusercontent.com/14907987/170997567-b1260996-cc7e-4c26-8389-39519313f3f6.png) | ![double layout](https://user-images.githubusercontent.com/14907987/170996957-cb28414b-7be2-4aa0-938b-f6d1724cfa4c.png) | ![quad layout](https://user-images.githubusercontent.com/14907987/170998201-59880c90-7b1a-491a-8a45-6610e5c33de9.png) |
-
-</details>
 
  - direction: Set to 'horizontal' to enable horizontal layout (only for "double" layout)
  - boxColor: The color of the box (default: 'yellow')
@@ -333,15 +318,14 @@ GUI.setPage(P2, 2, "Bottom Left")
 GUI.setPages([p, p1, P2], ["App Title", "Top Right", "Bottom Left"])
 ```
 
-<details><summary>Changing the layout aspect ratio</summary>
+Changing the layout aspect ratio
  
 If we are in quad layout mode or double horizontal layout, we can change the aspect ratio of the layout rows by pressing the "left" and "right" keys:
  
 ![change ratio](https://user-images.githubusercontent.com/14907987/170999347-868eac7b-6bdf-4147-bcb0-b7465282ed5f.gif)
  
  > If you are using the quad layout mode the arrow keys will change the aspect ratio of the layout selected row (the top or the bottom row, depending on the selected page)
- 
-</details>
+
  
 # Widgets
 There are two types of widgets: the "popup" widgets and the "control" widgets.
