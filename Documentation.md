@@ -70,7 +70,7 @@ const layoutOptions = {
 }
 ```
 
-#EXAMPLE OF USAGE
+# EXAMPLE OF USAGE
 
 ```js
 // Import module with ES6 syntax
