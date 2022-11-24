@@ -205,7 +205,7 @@ The arguments of that function is an array of object (function arguments syntax,
 
 The styles are converted to the Chalk modificator:
 
-##COLORS AND FORMATTERS
+## COLORS AND FORMATTERS
 
 ### HEX color (since 1.4.0)
 
